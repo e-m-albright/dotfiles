@@ -37,7 +37,7 @@ if ! "$python" -c 'import xgrammar' >/dev/null 2>&1; then
     record="${dist_info[0]}/RECORD"
 
     [[ -f "$dylib" && -d "$tvm_lib" && -d "${dist_info[0]}" ]]
-    if ! /usr/bin/otool -l "$dylib" | grep -Fq "$tvm_lib"; then
+    if ! /usr/bin/otool -l "$dylib" | grep -F "$tvm_lib" >/dev/null; then
         /usr/bin/install_name_tool -add_rpath "$tvm_lib" "$dylib"
     fi
     /usr/bin/codesign --force --sign - "$dylib"

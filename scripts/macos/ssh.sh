@@ -78,7 +78,7 @@ chmod 600 "$SSH_CONFIG"
 
 # Add key to ssh-agent only if not already added (idempotent)
 print_section "SSH Agent"
-if ssh-add -l 2>/dev/null | grep -q "$SSH_KEY" || ssh-add -l 2>/dev/null | grep -q "$(ssh-keygen -lf "$SSH_KEY" 2>/dev/null | awk '{print $2}')"; then
+if ssh-add -l 2>/dev/null | grep "$SSH_KEY" >/dev/null || ssh-add -l 2>/dev/null | grep "$(ssh-keygen -lf "$SSH_KEY" 2>/dev/null | awk '{print $2}')" >/dev/null; then
     print_info "SSH key already in ssh-agent"
 else
     print_action "Adding SSH key to ssh-agent..."
@@ -95,7 +95,7 @@ fi
 # Test GitHub SSH connection — skip manual steps if already working
 print_section "GitHub Connection"
 ssh_output=$(ssh -T git@github.com 2>&1 || true)
-if echo "$ssh_output" | grep -q "successfully authenticated"; then
+if echo "$ssh_output" | grep "successfully authenticated" >/dev/null; then
     print_success "GitHub SSH connection healthy"
 else
     # Not connected — copy key and show setup instructions
@@ -110,7 +110,7 @@ else
     printf "  ${DIM}Press Enter after adding the key to continue, or Ctrl+C to skip...${NC}"
     read -r
     ssh_verify=$(ssh -T git@github.com 2>&1 || true)
-    if echo "$ssh_verify" | grep -q "successfully authenticated"; then
+    if echo "$ssh_verify" | grep "successfully authenticated" >/dev/null; then
         print_success "GitHub SSH connection verified"
     else
         print_warn "Still not connected — verify manually: ssh -T git@github.com"

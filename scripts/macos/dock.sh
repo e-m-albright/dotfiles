@@ -77,7 +77,7 @@ fi
 
 # Add special folders (idempotent)
 print_section "Folders"
-if dockutil --list | grep -q "Downloads"; then
+if dockutil --list | grep "Downloads" >/dev/null; then
     print_info "Downloads folder already in dock"
 else
     dockutil --no-restart --add ~/Downloads >/dev/null 2>&1
