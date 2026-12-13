@@ -58,9 +58,10 @@ def test_agent_desktop_apps_and_antigravity_cli_are_enabled() -> None:
     }
     assert not packages["antigravity-cli"].disabled
     assert "agy" in packages["antigravity-cli"].note
-    assert packages["antigravity"].disabled
+    assert packages["antigravity-ide"].disabled
+    assert packages["cmux"].disabled
     assert packages["gemini-cli"].disabled
-    for name in ("cmux", "herdr-app", "google-gemini"):
+    for name in ("antigravity", "herdr-app", "google-gemini"):
         assert not packages[name].disabled
 
 

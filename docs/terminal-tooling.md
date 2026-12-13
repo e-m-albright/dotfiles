@@ -21,9 +21,9 @@ Zellij, tmux, and Mosh are retired. Their process-continuity and phone-shell job
 
 - Paseo owns Pi, Claude Code, and Codex process continuity and mobile rendering.
 - The owner does not need arbitrary terminal connectivity from the phone.
-- Ghostty remains available while cmux and Herdr are evaluated for local session visibility.
+- Ghostty remains the default terminal during the Herdr App trial.
 
-Use cmux for browser panes beside terminal sessions and Herdr App for persistent terminal sessions. Test a real approval, an interrupt and a reconnect from the phone before replacing Paseo. Installing these apps does not enable SSH or authorize a relay.
+Use Herdr App for persistent terminal sessions. Test a real approval, an interrupt and a reconnect from the phone before replacing Paseo. Installing Herdr App does not enable SSH or authorize a relay.
 
 ## Agent workflow boundary
 
