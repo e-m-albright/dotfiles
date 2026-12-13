@@ -49,7 +49,7 @@ def test_pi_is_an_enabled_pinned_ai_package() -> None:
     assert pi.version == "1.6.1"
 
 
-def test_antigravity_cli_is_enabled_without_ide_or_gemini() -> None:
+def test_agent_desktop_apps_and_antigravity_cli_are_enabled() -> None:
     manifest = PackageManifest.load(MANIFEST)
     packages = {
         package.name: package
@@ -60,6 +60,8 @@ def test_antigravity_cli_is_enabled_without_ide_or_gemini() -> None:
     assert "agy" in packages["antigravity-cli"].note
     assert packages["antigravity"].disabled
     assert packages["gemini-cli"].disabled
+    for name in ("cmux", "herdr-app", "google-gemini"):
+        assert not packages[name].disabled
 
 
 def test_work_profile_is_the_exact_approved_allowlist() -> None:

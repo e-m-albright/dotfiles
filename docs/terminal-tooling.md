@@ -15,15 +15,15 @@
 | [zoxide](https://github.com/ajeetdsouza/zoxide) | Frecency-based directory navigation |
 | [bat](https://github.com/sharkdp/bat) | Syntax-highlighted file and diff paging |
 
-## Deliberate absence of a multiplexer
+## Desktop workspace trials
 
 Zellij, tmux, and Mosh are retired. Their process-continuity and phone-shell jobs are not needed:
 
 - Paseo owns Pi, Claude Code, and Codex process continuity and mobile rendering.
 - The owner does not need arbitrary terminal connectivity from the phone.
-- Ghostty tabs and ordinary shells cover local interactive work.
+- Ghostty remains available while cmux and Herdr are evaluated for local session visibility.
 
-Do not reintroduce a multiplexer because it is conventional. Require a concrete local process that must survive terminal closure and cannot be owned by launchd, a project service, or Paseo.
+Use cmux for browser panes beside terminal sessions and Herdr App for persistent terminal sessions. Test a real approval, an interrupt and a reconnect from the phone before replacing Paseo. Installing these apps does not enable SSH or authorize a relay.
 
 ## Agent workflow boundary
 
