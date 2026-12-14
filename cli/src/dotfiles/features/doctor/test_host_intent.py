@@ -75,7 +75,6 @@ def test_package_inventory_failure_is_not_missing_packages(tmp_path):
 
 def test_work_skips_personal_services_and_runtime_repairs(tmp_path):
     svc = service(tmp_path, profile="work", fix=True)
-    assert svc._check_remote_continuity() == []
     assert svc._check_local_inference() == []
     assert svc._check_node_symlink("Runtimes") == []
     assert "Go" not in {check.name for check in svc._check_runtimes()}
@@ -124,13 +123,6 @@ def test_package_check_reports_drift_and_healthy_inventory(tmp_path):
     assert svc._check_packages()[0].status == "missing"
     svc._runner.script(("brew", "list", "--formula", "-1"), stdout="git\n")
     assert svc._check_packages()[0].status == "ok"
-
-
-def test_remote_service_stopped_is_not_a_health_warning(tmp_path):
-    svc = service(tmp_path)
-    checks = svc._check_remote_continuity()
-    assert checks[0].status == "ok"
-    assert "optional" in checks[0].detail
 
 
 def test_pnpm_and_python_must_match_declared_versions(tmp_path):

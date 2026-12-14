@@ -11,7 +11,7 @@ commands=(
     'update:Update OS, Homebrew, runtimes, and dev tools'
     'clean:Clean caches'
     'dock:Reset macOS Dock'
-    'remote:Paseo phone access over Tailscale'
+    'remote:Private site access over Tailscale'
     'password:Generate a random password and copy it to the clipboard'
     'brew:Brew namespace (install, upgrade, stale)'
     'profile-shell:Profile shell startup time'

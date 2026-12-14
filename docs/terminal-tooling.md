@@ -15,15 +15,11 @@
 | [zoxide](https://github.com/ajeetdsouza/zoxide) | Frecency-based directory navigation |
 | [bat](https://github.com/sharkdp/bat) | Syntax-highlighted file and diff paging |
 
-## Desktop workspace trials
+## Remote sessions
 
-Zellij, tmux, and Mosh are retired. Their process-continuity and phone-shell jobs are not needed:
-
-- Paseo owns Pi, Claude Code, and Codex process continuity and mobile rendering.
-- The owner does not need arbitrary terminal connectivity from the phone.
-- Ghostty remains the default terminal during the Herdr App trial.
-
-Use Herdr App for persistent terminal sessions. Test a real approval, an interrupt and a reconnect from the phone before replacing Paseo. Installing Herdr App does not enable SSH or authorize a relay.
+Ghostty remains the default. Zellij, tmux, Mosh, Paseo and Herdr are retired.
+Revisit Herdr first if persistent terminals become useful. Private web access
+does not require SSH, a relay or a coding daemon.
 
 ## Agent workflow boundary
 

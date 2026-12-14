@@ -103,7 +103,7 @@ def test_nested_command_help_preserves_the_public_interface() -> None:
     children = {
         "brew": ("install", "upgrade", "prune", "stale"),
         "credential": ("init", "list", "run", "set", "link-pi"),
-        "remote": ("on", "off", "paseo", "tailscale", "status"),
+        "remote": ("on", "off", "tailscale", "status"),
     }
     for parent, commands in children.items():
         for command in commands:

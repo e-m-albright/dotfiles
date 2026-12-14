@@ -45,32 +45,3 @@ def test_has_errors() -> None:
     assert has_errors([StepResult(level="error", message="x")]) is True
     assert has_errors([StepResult(level="warn", message="x")]) is False
     assert has_errors([]) is False
-
-
-def test_render_connection_info_warns_when_no_tailscale() -> None:
-    from io import StringIO
-
-    from dotfiles.features.remote.cli import render_connection_info
-    from dotfiles.features.remote.models import ConnectionInfo
-
-    buf = StringIO()
-    console = Console(file=buf, force_terminal=False, width=200)
-    info = ConnectionInfo(host="test-mac-m4", tailnet_ip=None)
-    render_connection_info(console, info)
-    out = buf.getvalue()
-    assert "Tailscale not connected" in out
-    assert "test-mac-m4:6767" in out
-
-
-def test_render_connection_info_shows_only_paseo_address() -> None:
-    from io import StringIO
-
-    from dotfiles.features.remote.cli import render_connection_info
-    from dotfiles.features.remote.models import ConnectionInfo
-
-    buf = StringIO()
-    console = Console(file=buf, force_terminal=False, width=200)
-    render_connection_info(console, ConnectionInfo(host="mac", tailnet_ip="100.64.0.1"))
-    out = buf.getvalue()
-    assert "100.64.0.1:6767" in out
-    assert "Zellij" not in out

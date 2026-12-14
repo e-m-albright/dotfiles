@@ -8,7 +8,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from dotfiles.features.credential.models import CredentialRecord
-from dotfiles.features.credential.service import CredentialInventoryError, CredentialService
+from dotfiles.features.credential.service import (
+    CredentialInventoryError,
+    CredentialService,
+)
 from dotfiles.features.doctor.models import CheckResult, InferenceHealth
 from dotfiles.features.packages.homebrew import InstallPlan
 from dotfiles.features.packages.manifest import (
@@ -18,8 +21,13 @@ from dotfiles.features.packages.manifest import (
     enabled_packages,
 )
 from dotfiles.features.packages.service import runtime_tool_drift
-from dotfiles.features.remote.service import RemoteService
-from dotfiles.host import REPO_ROOT, RUNTIMES, ManagedLink, managed_links, resolve_profile
+from dotfiles.host import (
+    REPO_ROOT,
+    RUNTIMES,
+    ManagedLink,
+    managed_links,
+    resolve_profile,
+)
 from dotfiles.ports import ProcessRunner
 
 
@@ -165,7 +173,6 @@ class DoctorService:
             self._check_packages,
             self._check_local_inference,
             self._check_dev_tools,
-            self._check_remote_continuity,
             self._check_configuration,
         )
 
@@ -495,44 +502,6 @@ class DoctorService:
 
     def _check_dev_tools(self) -> list[CheckResult]:
         return self._tools("Dev Tools")
-
-    def _check_remote_continuity(self) -> list[CheckResult]:
-        if "paseo" not in self._wanted:
-            return []
-        return self._check_remote_agents("Remote Continuity")
-
-    def _check_remote_agents(self, sec: str) -> list[CheckResult]:
-        """The parts of the remote stack that actually break: are the daemons alive?
-
-        Warn (not fail) — remote access may be intentionally off. Skipped when
-        Tailscale is absent, since the stack cannot be up without it.
-        """
-        if self._which("tailscale") is None and not (self._apps_dir / "Tailscale.app").exists():
-            return []
-        service = RemoteService(runner=self._runner, home=self._home)
-        results: list[CheckResult] = []
-        if service.paseo_running():
-            detail = (
-                "launch configuration drift — run: dfs remote on"
-                if service.paseo_configuration_stale()
-                else ""
-            )
-            status = "warn" if detail else "ok"
-            results.append(
-                CheckResult(
-                    section=sec, name="Paseo daemon", status=status, detail=detail or "running"
-                )
-            )
-        else:
-            results.append(
-                CheckResult(
-                    section=sec,
-                    name="Paseo daemon",
-                    status="ok",
-                    detail="stopped (optional; dfs remote on to start)",
-                )
-            )
-        return results
 
     def _check_configuration(self) -> list[CheckResult]:
         sec = "Configuration"

@@ -109,13 +109,12 @@ private declarations, not observed status or secret values. See
 
 ## Remote Control
 
-The remote stack is intentionally limited to Tailscale, Paseo, and one tailnet-only private web surface. Paseo owns agent process continuity and the native mobile interface for Pi, Claude Code, and Codex. Tailscale Serve proxies the loopback web service over HTTPS on port 8443. There is no phone shell, terminal multiplexer, browser terminal, or Mission Control session manager.
+Tailscale Serve proxies the loopback web service over HTTPS on port 8443. There is no phone shell, terminal multiplexer, browser terminal, or Mission Control session manager.
 
 ```text
 dotfiles remote status
 dotfiles remote on
 dotfiles remote off
-dotfiles remote paseo
 dotfiles remote tailscale
 ```
 
@@ -172,7 +171,7 @@ Profile selection uses an explicit `--profile`, then the saved
 `~/.config/dotfiles/profile`, then `DOTFILES_PROFILE`, then personal. Unknown
 profiles fail before reconciliation or repair. Switching profiles does not remove
 previously installed software or configuration; it changes future desired state.
-Doctor reports a stopped optional Paseo daemon without a warning, and checks the
+Doctor checks the
 local oMLX health endpoint when that capability is selected and installed.
 
 ## Repository Layout

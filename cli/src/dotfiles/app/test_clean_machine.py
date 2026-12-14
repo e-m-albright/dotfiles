@@ -13,7 +13,7 @@ _REPO = Path(__file__).resolve().parents[4]
     ("args", "exit_code", "messages"),
     [
         (("doctor",), 1, ("Core Tools", "Configuration", "missing")),
-        (("remote", "status"), 0, ("Tailscale", "not connected", "Paseo", "stopped")),
+        (("remote", "status"), 0, ("Tailscale", "not connected", "Private site", "not configured")),
         (("brew", "stale"), 1, ("No such file or directory", "brew")),
     ],
 )
