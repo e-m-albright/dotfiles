@@ -56,7 +56,7 @@ as approval to send company data through every installed feature.
 ## Explicitly excluded from the work profile
 
 Codex, Claude Desktop configuration, MCP servers, browser and personal
-connectors, externally downloaded skills, Paseo, Tailscale, local model runners,
+connectors, externally downloaded skills, Tailscale, local model runners,
 Go, Rust, personal Git and SSH configuration, and personal Zed settings are not
 part of the work installation. Semgrep is also excluded pending alignment with
 the company's approved static-analysis platform.

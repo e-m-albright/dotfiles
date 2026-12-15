@@ -40,7 +40,7 @@ read_bundle_id() {
 set_default() {
     local bundle_id="$1" type="$2" label="$3" err
     # `duti -x` lists current default; match the bundle id to detect no-op.
-    if duti -x "$type" 2>/dev/null | grep -qx "$bundle_id"; then
+    if duti -x "$type" 2>/dev/null | grep -x "$bundle_id" >/dev/null; then
         return 0
     fi
     if err="$(duti -s "$bundle_id" "$type" all 2>&1)"; then

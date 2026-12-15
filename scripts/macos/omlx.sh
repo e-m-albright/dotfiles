@@ -2,8 +2,8 @@
 set -euo pipefail
 
 formula="jundot/omlx/omlx"
-model_repo="Jundot/Qwen3.6-35B-A3B-oQ4e-mtp"
-model_revision="14c285372cbdb1777adea5bb49087ced0bffc0b5"
+model_repo="mlx-community/Qwen4-35B-A3B-3bit"
+model_revision="1eb06ea4deb54f888e9b32d5680a4516db8401f4"
 model_dir="$HOME/.omlx/models/$model_repo"
 model_revision_file="$model_dir/.dotfiles-revision"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -37,7 +37,7 @@ if ! "$python" -c 'import xgrammar' >/dev/null 2>&1; then
     record="${dist_info[0]}/RECORD"
 
     [[ -f "$dylib" && -d "$tvm_lib" && -d "${dist_info[0]}" ]]
-    if ! /usr/bin/otool -l "$dylib" | grep -Fq "$tvm_lib"; then
+    if ! /usr/bin/otool -l "$dylib" | grep -F "$tvm_lib" >/dev/null; then
         /usr/bin/install_name_tool -add_rpath "$tvm_lib" "$dylib"
     fi
     /usr/bin/codesign --force --sign - "$dylib"
@@ -86,7 +86,7 @@ model_complete() {
 if ! model_complete; then
     require_restart
     "$prefix/libexec/bin/hf" download "$model_repo" \
-        --revision "$model_revision" --local-dir "$model_dir"
+        --revision "$model_revision" --local-dir "$model_dir" --exclude '*.py'
     if ! model_files_complete; then
         printf 'oMLX model download is incomplete: %s\n' "$model_dir" >&2
         exit 1

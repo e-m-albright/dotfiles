@@ -15,15 +15,11 @@
 | [zoxide](https://github.com/ajeetdsouza/zoxide) | Frecency-based directory navigation |
 | [bat](https://github.com/sharkdp/bat) | Syntax-highlighted file and diff paging |
 
-## Deliberate absence of a multiplexer
+## Remote sessions
 
-Zellij, tmux, and Mosh are retired. Their process-continuity and phone-shell jobs are not needed:
-
-- Paseo owns Pi, Claude Code, and Codex process continuity and mobile rendering.
-- The owner does not need arbitrary terminal connectivity from the phone.
-- Ghostty tabs and ordinary shells cover local interactive work.
-
-Do not reintroduce a multiplexer because it is conventional. Require a concrete local process that must survive terminal closure and cannot be owned by launchd, a project service, or Paseo.
+Ghostty remains the default. Zellij, tmux, Mosh, Paseo and Herdr are retired.
+Revisit Herdr first if persistent terminals become useful. Private web access
+does not require SSH, a relay or a coding daemon.
 
 ## Agent workflow boundary
 

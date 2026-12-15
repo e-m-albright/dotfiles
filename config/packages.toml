@@ -38,9 +38,9 @@ packages = [
   { name = "chafa",                note = "Terminal image renderer (yazi inline image previews)" },
   { name = "sevenzip",             note = "Peek inside archives (.zip, .7z, .rar)" },
   { name = "ffmpeg",               note = "Video/audio thumbnails", disabled = true, reason = "Disabled 2026-08-25 (dated retroactively): ~300MB+ with deps, rarely needed" },
-  { name = "tmux",                 note = "Terminal multiplexer", disabled = true, reason = "Retired 2026-08-26: no local or phone terminal-continuity workflow; Paseo owns agent continuity" },
-  { name = "mosh",                 note = "Roaming SSH shell", disabled = true, reason = "Retired 2026-08-26: phone access is Paseo over Tailscale; no phone shell is required" },
-  { name = "zellij",               note = "Former terminal workspace, session manager, and browser shell", disabled = true, reason = "Retired 2026-08-26: web, layouts, and resurrection were unused; Paseo over Tailscale is the sole mobile agent surface" },
+  { name = "tmux",                 note = "Terminal multiplexer", disabled = true, reason = "Retired 2026-08-26: no local or phone terminal-continuity workflow" },
+  { name = "mosh",                 note = "Roaming SSH shell", disabled = true, reason = "Retired 2026-08-26: no phone shell is required" },
+  { name = "zellij",               note = "Former terminal workspace, session manager, and browser shell", disabled = true, reason = "Retired 2026-08-26: web, layouts, and resurrection were unused" },
   { name = "pandoc",               note = "Universal markup converter (md ↔ docx ↔ pdf ↔ html ↔ …)" },
 ]
 
@@ -132,7 +132,7 @@ packages = [
   { name = "google-chrome",   note = "Web browser" },
   { name = "google-drive",    note = "Drive <-> Mac selective sync. Use STREAMING mode (default; nothing bulk-downloaded) + per-folder 'Available offline' for local copies; pick which Mac folders upload under Settings > My MacBook. Never enable 'Mirror files' (would pull all of Drive)" },
   { name = "tailscale-app",   note = "Mesh VPN for secure laptop access" },
-  { name = "termius",         note = "Former phone SSH/Mosh client for remote access; retired", disabled = true, reason = "Retired 2026-08-26: phone access is Paseo over Tailscale; no phone SSH client is needed" },
+  { name = "termius",         note = "Former phone SSH/Mosh client for remote access; retired", disabled = true, reason = "Retired 2026-08-26: no phone SSH client is needed" },
 ]
 
 [[section]]
@@ -204,11 +204,15 @@ packages = [
   { name = "codex",                note = "OpenAI Codex CLI (terminal agent) — or: npm i -g @openai/codex" },
   { name = "open-interpreter",     note = "Rust Codex fork for low-cost/open models and provider-specific harness emulation (openinterpreter.com); Apache-2.0, installs via upstream script", disabled = true, reason = "Watch 2026-07-25: very popular, promising harness for cheap/open models and a strong tool to try later; no need to evaluate today because Pi + Codex cover the current workflow. Catalogued in workbench playbook/knowledge/agent-harness-landscape.md" },
   { name = "chatgpt",              note = "OpenAI ChatGPT desktop app", disabled = true, reason = "Disabled 2026-09-15: desktop app removed at owner request" },
-  { name = "paseo",                note = "Desktop client for monitoring and controlling local coding agents from desktop and mobile" },
+  { name = "paseo",                note = "Former desktop and mobile coding agent client", disabled = true, reason = "Retired 2026-12-14: private web access needs no coding daemon. Revisit if remote coding becomes necessary." },
+  { name = "cmux",                 note = "Ghostty-based terminal", disabled = true, reason = "Retired 2026-12-12: Classic adds little over Ghostty for local sessions. Revisit if a phone-friendly agent inbox works without a paid cloud dependency." },
+  { name = "herdr-app",            note = "Native Herdr desktop app for shared desktop and mobile sessions", disabled = true, reason = "Retired 2026-12-14: no need for mobile coding. Revisit if persistent terminals become useful." },
+  { name = "google-gemini",        note = "Google Gemini desktop assistant", disabled = true, reason = "Retired 2026-12-12: desktop trial ended; revisit if native integration justifies a separate app" },
   { name = "googleworkspace-cli",  note = "Google Workspace CLI (Drive, Gmail, Calendar, Sheets, Admin)" },
   { name = "gemini-cli",           note = "Google terminal coding agent", disabled = true, reason = "Disabled 2026-06-09: replaced during the Antigravity evaluation; active agent support is now focused on Claude and Codex" },
   { name = "antigravity-cli",      note = "Google Antigravity CLI (Homebrew cask; binary is `agy`)" },
-  { name = "antigravity",          note = "Google Antigravity AI-native IDE", disabled = true, reason = "Disabled 2026-07-15: overlaps Cursor and other agentic editors without offering a needed current capability; open to reevaluation" },
+  { name = "antigravity",          note = "Google Antigravity desktop agent app", disabled = true, reason = "Retired 2026-12-12: keep the CLI for coding; revisit if desktop workflows require the app" },
+  { name = "antigravity-ide",      note = "Google Antigravity AI-native IDE", disabled = true, reason = "Disabled 2026-07-15: overlaps Cursor and other agentic editors without offering a needed current capability; open to reevaluation" },
   { name = "crush",                note = "Charmbracelet agentic coding CLI (requires charmbracelet/tap)", disabled = true, reason = "Disabled 2026-06-01: agentic-coding experiment; standardized on Claude Code + Codex" },
   { name = "block-goose-cli",      note = "Block's Goose agentic CLI", disabled = true, reason = "Disabled 2026-06-01: agentic-coding experiment; standardized on Claude Code + Codex" },
   { name = "opencode",             note = "Vendor-neutral terminal coding agent", disabled = true, reason = "Disabled 2026-06-01: vendor-neutral CLIs rolled back (subscription economics); standardized on Claude Code + Codex" },
@@ -314,7 +318,7 @@ name = "@getpaseo/cli"
 version = "0.5.2"
 flag = "ai"
 disabled = true
-reason = "Retired 2026-08-26: the managed daemon uses the CLI bundled with Paseo.app so daemon and desktop protocol versions stay aligned"
+reason = "Retired 2026-08-26: the bundled CLI replaced the standalone package. Both are now retired."
 note = "Former standalone Paseo daemon CLI; binary is `paseo`"
 
 [[npm_package]]

@@ -41,7 +41,7 @@ profile files are not automatically loaded.
 - New CLI commands are Typer commands under `cli/src/dotfiles/features/`.
 - `dotfiles doctor` checks live desired state. Do not introduce stored machine
   snapshots to detect drift.
-- Remote access is deliberately limited to Tailscale-direct Paseo lifecycle and health plus one loopback-only private site proxied by Tailscale Serve. Never enable Funnel. Do not reintroduce a phone shell, terminal multiplexer, browser terminal, or Mission Control without a demonstrated need.
+- Remote access is deliberately limited to one loopback-only private site proxied by Tailscale Serve. Never enable Funnel. Do not reintroduce a phone shell, terminal multiplexer, browser terminal, or Mission Control without a demonstrated need.
 - Never commit secrets or personal Git identity. `~/.gitconfig.local` stays local.
 
 ## Shipping
