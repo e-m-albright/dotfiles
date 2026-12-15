@@ -1,24 +1,13 @@
 # Local LLM Stack — M4 Pro 48GB
 
-> **Active for supervised private work; not trusted for autonomous operations.**
->
-> oMLX is installed as the active open-source, MLX-native runner. An optimized
-> Qwen3.6-35B-A3B build is the local default. Workbench owns agent route selection.
-> Model serving, tool calls, strict structured output, software-offline
-> inference, and fail-closed local-provider failure have passed. A physical
-> network-disconnect test and broader operational accuracy remain open.
->
-> The measurements below preserve the original LM Studio evaluation where they
-> still describe this hardware. Re-run them through oMLX before treating the old
-> speeds as current. The cross-platform model, runtime, router, managed-host, and
-> serverless-GPU ranking lives in Workbench's
-> [inference.md](https://github.com/e-m-albright/workbench/blob/main/playbook/agents/models/inference.md).
+Use [Qwen4-35B-A3B in 3-bit MLX](https://huggingface.co/mlx-community/Qwen4-35B-A3B-3bit)
+for supervised private work. Its weights take 25.2 GB. The optimized 4-bit
+build takes about 35 GB, leaving little space for long prompts and other apps.
+Use a [Qwen4-capable oMLX release](https://github.com/jundot/omlx/releases/tag/v0.8.6rc1)
+before switching models. LM Studio remains disabled.
 
-**Current decision:** oMLX first, native MLX weights, and LM Studio retained as a
-disabled manifest entry for possible fallback use. Qwen3.6-35B-A3B oQ4e with
-multi-token prediction serves local agents.
-Gemma 4 26B-A4B was slower and showed no quality advantage in the initial A/B,
-so its local weights were removed.
+The performance numbers below describe earlier models. Workbench maintains the
+[cross-platform comparison](https://github.com/e-m-albright/workbench/blob/main/playbook/agents/models/inference.md).
 
 Agent-specific model routing belongs to Workbench. This host page owns the
 runner, hardware envelope, measured performance, and privacy acceptance test.
@@ -32,7 +21,7 @@ stay local. See [data hygiene](privacy-data-hygiene.md) for the complete boundar
 `scripts/macos/omlx.sh` idempotently installs and verifies xgrammar, repairs the
 known macOS loader defect, merges the non-secret settings overlay from
 `config/omlx/settings.json`, and reconciles Qwen weights to the immutable Hugging
-Face revision `14c285372cbdb1777adea5bb49087ced0bffc0b5`. It restarts after
+Face revision `1eb06ea4deb54f888e9b32d5680a4516db8401f4`. It restarts after
 changes or an unhealthy service, then checks the local health endpoint before
 reporting ready. A pending restart marker survives failed runs
 so a rerun retries the restart even when the files already match. Generated
@@ -145,8 +134,9 @@ context before adopting a model; these older estimates are not load guarantees.
 
 ### 2. Metal working set ceiling
 
-40.2 GB on this machine. Model weights + KV cache must fit underneath this. For
-the 35B-A3B MoE: 20.4 GB weights + 8 GB KV at 256K = 28 GB → fits comfortably.
+The recommended working set on this machine is 40.2 GB. Allow room for both
+weights and the attention cache. Measure memory at the target context length
+before increasing the agent context budget.
 
 ## Decision framework for evaluating a new model
 

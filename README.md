@@ -131,11 +131,9 @@ dotfiles password [LENGTH] [--no-copy]
 
 ## Local Models
 
-oMLX is the active open-source Apple Silicon inference runner. Qwen3.6 is the
-local Pi model. Serving, tool calling, structured output, and software-offline
-checks have passed. The physical network-disconnect test remains open, and
-operational accuracy supports supervised use only. Privacy also depends on the
-agent's tools, logs, and backups; see [data hygiene](docs/privacy-data-hygiene.md).
+oMLX runs Qwen4-35B-A3B in 3-bit MLX for supervised private Pi sessions.
+A physical network-disconnect test remains open. Privacy also depends on the
+agent's tools, logs, and backups. See [data hygiene](docs/privacy-data-hygiene.md).
 
 LM Studio remains a tombstoned fallback. The current setup and historical
 benchmarks live in [`docs/local-llm-stack.md`](docs/local-llm-stack.md); the

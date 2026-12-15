@@ -429,7 +429,7 @@ def test_ssh_key_add_reports_the_retry_result(tmp_path: Path, retry_succeeds: bo
     assert sandbox.log.read_text().count("ssh-add --apple-use-keychain") == 2
 
 
-_OMLX_REVISION = "14c285372cbdb1777adea5bb49087ced0bffc0b5"
+_OMLX_REVISION = "1eb06ea4deb54f888e9b32d5680a4516db8401f4"
 
 
 @pytest.fixture
@@ -461,7 +461,7 @@ def omlx(tmp_path: Path) -> ShellSandbox:
         'else echo \'{"status":"healthy","engine_pool":{"model_count":1}}\'; fi',
     )
     (sandbox.home / "service-state").write_text("healthy\n")
-    model = sandbox.home / ".omlx/models/Jundot/Qwen3.6-35B-A3B-oQ4e-mtp"
+    model = sandbox.home / ".omlx/models/mlx-community/Qwen4-35B-A3B-3bit"
     model.mkdir(parents=True)
     (model / "model.safetensors.index.json").write_text("{}")
     for shard in range(1, 6):
@@ -597,7 +597,8 @@ def test_omlx_download_repairs_partial_model_before_restart(omlx: ShellSandbox) 
     assert result.returncode == 0, result.stderr
     assert shard.read_text() == "weights"
     commands = omlx.log.read_text()
-    assert f"hf download Jundot/Qwen3.6-35B-A3B-oQ4e-mtp --revision {_OMLX_REVISION}" in commands
+    assert f"hf download mlx-community/Qwen4-35B-A3B-3bit --revision {_OMLX_REVISION}" in commands
+    assert "--exclude *.py" in commands
     assert commands.index("hf download") < commands.index("services restart")
     assert "oMLX ready" in result.stdout
 
