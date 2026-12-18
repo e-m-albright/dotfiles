@@ -8,8 +8,16 @@ updates:
       day: "monday"
       time: "09:00"
       timezone: "America/Los_Angeles"
+    cooldown:
+      default-days: 14
+      include: ["ruff"]
     groups:
+      ruff-patch:
+        patterns: ["ruff"]
+        dependency-type: development
+        update-types: [patch]
       python-deps:
+        exclude-patterns: ["ruff"]
         patterns: ["*"]
   - package-ecosystem: "github-actions"
     directory: "/"

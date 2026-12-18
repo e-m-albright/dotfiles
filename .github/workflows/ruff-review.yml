@@ -1,0 +1,52 @@
+name: Ruff patch evidence
+run-name: Ruff evidence for CI ${{ github.event.workflow_run.id }}
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: ['dependabot/uv/cli/ruff-patch-*']
+
+permissions:
+  actions: read
+  contents: read
+  checks: read
+  pull-requests: read
+
+concurrency:
+  group: ruff-patch-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+env:
+  PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+  TRIGGER_ID: ${{ github.event.workflow_run.id }}
+
+jobs:
+  prove:
+    if: >-
+      github.repository_id == '402535870' &&
+      github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.workflow_id == 245255570 &&
+      github.event.workflow_run.head_repository.id == github.event.repository.id &&
+      github.event.workflow_run.actor.id == 49699333 &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.run_attempt == 1 &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/uv/cli/ruff-patch-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: e-m-albright/workbench
+          ref: 86dd8287c80e0f5e2de877b46b38b4185f8ab73a
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/advisory.py
+            scripts/maintenance.py
+            scripts/ruff_proof.py
+            scripts/ruff_review.py
+          sparse-checkout-cone-mode: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -IB scripts/ruff_review.py >> "$GITHUB_STEP_SUMMARY"
