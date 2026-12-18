@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: e-m-albright/workbench
-          ref: 90d60a5c7ecd68872c06157062564112d5f03ae3
+          ref: 86dd8287c80e0f5e2de877b46b38b4185f8ab73a
           persist-credentials: false
           sparse-checkout: |
             scripts/advisory.py
