@@ -131,6 +131,7 @@ kind = "cask"
 packages = [
   { name = "google-chrome",   note = "Web browser" },
   { name = "google-drive",    note = "Drive <-> Mac selective sync. Use STREAMING mode (default; nothing bulk-downloaded) + per-folder 'Available offline' for local copies; pick which Mac folders upload under Settings > My MacBook. Never enable 'Mirror files' (would pull all of Drive)" },
+  { name = "google-gemini",   flag = "ai", note = "Google Gemini desktop assistant" },
   { name = "tailscale-app",   note = "Mesh VPN for secure laptop access" },
   { name = "termius",         note = "Former phone SSH/Mosh client for remote access; retired", disabled = true, reason = "Retired 2026-08-26: no phone SSH client is needed" },
 ]
@@ -207,7 +208,6 @@ packages = [
   { name = "paseo",                note = "Former desktop and mobile coding agent client", disabled = true, reason = "Retired 2026-12-14: private web access needs no coding daemon. Revisit if remote coding becomes necessary." },
   { name = "cmux",                 note = "Ghostty-based terminal", disabled = true, reason = "Retired 2026-12-12: Classic adds little over Ghostty for local sessions. Revisit if a phone-friendly agent inbox works without a paid cloud dependency." },
   { name = "herdr-app",            note = "Native Herdr desktop app for shared desktop and mobile sessions", disabled = true, reason = "Retired 2026-12-14: no need for mobile coding. Revisit if persistent terminals become useful." },
-  { name = "google-gemini",        note = "Google Gemini desktop assistant", disabled = true, reason = "Retired 2026-12-12: desktop trial ended; revisit if native integration justifies a separate app" },
   { name = "googleworkspace-cli",  note = "Google Workspace CLI (Drive, Gmail, Calendar, Sheets, Admin)" },
   { name = "gemini-cli",           note = "Google terminal coding agent", disabled = true, reason = "Disabled 2026-06-09: replaced during the Antigravity evaluation; active agent support is now focused on Claude and Codex" },
   { name = "antigravity-cli",      note = "Google Antigravity CLI (Homebrew cask; binary is `agy`)" },
